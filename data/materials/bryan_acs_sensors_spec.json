@@ -1,0 +1,29 @@
+{
+  "reference": {
+    "authors": "Bryan, Miller, et al.",
+    "title": "Biosensing with Silicon Nitride Microring Resonators Integrated with an On-Chip Filter Bank Spectrometer",
+    "journal": "ACS Sensors",
+    "year": 2023,
+    "doi": "10.1021/acssensors.2c02276"
+  },
+  "waveguide": {
+    "material": "Si3N4",
+    "width_um": 1.5,
+    "thickness_nm": 220,
+    "refractive_index": 1.98,
+    "cladding_SiO2_n": 1.44,
+    "aqueous_cladding_n": 1.32
+  },
+  "bulk_sensitivity_nm_per_RIU": {
+    "mean": 179.7,
+    "std": 36.0,
+    "n_devices": 152,
+    "calibrant": "sucrose solutions 0-10 wt%"
+  },
+  "biosensing_demo": {
+    "analyte": "CRP",
+    "matrix": "diluted serum",
+    "LOD_pg_per_mL": 32
+  },
+  "sucrose_shift_nm_at_10_percent": 2.4
+}

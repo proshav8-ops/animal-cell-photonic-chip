@@ -1,0 +1,12 @@
+concentration_wt_percent,refractive_index_nD20,wavelength_nm,temperature_C,source
+0.0,1.3330,589.3,20,ICUMSA / refractometer.pl datasheet
+1.0,1.3344,589.3,20,ICUMSA interpolated
+2.0,1.3359,589.3,20,ICUMSA / refractometer.pl
+3.0,1.3373,589.3,20,ICUMSA interpolated
+4.0,1.3388,589.3,20,ICUMSA / refractometer.pl
+5.0,1.3403,589.3,20,ICUMSA / Mettler Toledo Brix bulletin (1.34026)
+6.0,1.3418,589.3,20,ICUMSA / refractometer.pl
+7.0,1.3433,589.3,20,ICUMSA interpolated
+8.0,1.3448,589.3,20,ICUMSA / refractometer.pl
+9.0,1.3463,589.3,20,ICUMSA interpolated
+10.0,1.3478,589.3,20,ICUMSA / refractometer.pl (1.34782 Mettler)

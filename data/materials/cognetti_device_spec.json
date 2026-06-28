@@ -1,0 +1,45 @@
+{
+  "platform": "Photonic biosensor-integrated tissue chip",
+  "reference": {
+    "authors": "Cognetti, Moen, Brewer, Bryan, Tice, McGrath, Miller",
+    "title": "A photonic biosensor-integrated tissue chip platform for real-time sensing of lung epithelial inflammatory markers",
+    "journal": "Lab on a Chip",
+    "year": 2023,
+    "doi": "10.1039/D2LC00864E",
+    "pmc": "PMC10311125"
+  },
+  "photonic_sensor": {
+    "material": "Si3N4",
+    "architecture": "microring resonator multiplex (28 channels)",
+    "sensitivity_nm_per_RIU": 105,
+    "sensitivity_source": "Paper text: 'in line with state-of-the-art for photonic biosensors'",
+    "sampling_interval_s": 19,
+    "functionalization": {
+      "linker": "silane-PEG-biotin + streptavidin",
+      "capture_spot_volume_nL": 3,
+      "antibodies": {
+        "IL-1beta": {"vendor": "R&D Systems", "stock_ug_per_mL": 500, "MW_kDa": 17.5},
+        "IL-6": {"vendor": "BioLegend", "stock_ug_per_mL": 650, "MW_kDa": 21},
+        "IL-8": {"vendor": "Sino Biological", "stock_ug_per_mL": 1000, "MW_kDa": 8.5},
+        "CRP": {"vendor": "Ortho-Clinical Diagnostics", "stock_ug_per_mL": 990, "MW_kDa": 120}
+      }
+    }
+  },
+  "limits_of_detection_ng_per_mL": {
+    "IL-1beta": 1.5,
+    "IL-6": 7.6,
+    "source": "Lab on a Chip 2023 calibration in serum-containing media"
+  },
+  "cell_model": {
+    "line": "16HBE",
+    "description": "Human bronchial epithelial cells",
+    "stimulus": "LPS (lipopolysaccharide)",
+    "membrane": "nanoporous SiN (NPN) ~30 nm pores, SiMPore"
+  },
+  "microfluidics": {
+    "channels": 2,
+    "geometry": "apical (cells) + basal (photonic sensor)",
+    "analyte_path": "secretion diffuses through barrier or NPN membrane to basal channel"
+  },
+  "calibration_concentrations_ng_per_mL": [0, 0.01, 0.1, 1, 10, 100, 1000, 10000]
+}

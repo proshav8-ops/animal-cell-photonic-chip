@@ -1,0 +1,60 @@
+{
+  "_meta": {
+    "description": "Literature-sourced refractive indices for photonic tissue-chip simulation",
+    "wavelength_nm_default": 1550,
+    "temperature_C_default": 25
+  },
+  "materials": {
+    "Si3N4": {
+      "n": 1.9963,
+      "k": 0.0,
+      "wavelength_nm": 1550,
+      "source": "Castelló-Pedrero et al., Photonics 2022, 9, 27; Bryan et al., ACS Sensors 2023 (n=1.98)"
+    },
+    "SiO2": {
+      "n": 1.4440,
+      "k": 0.0,
+      "wavelength_nm": 1550,
+      "source": "Castelló-Pedrero et al., Photonics 2022, 9, 27"
+    },
+    "Si_substrate": {
+      "n": 3.48,
+      "k": 0.0,
+      "wavelength_nm": 1550,
+      "source": "Bryan et al., ACS Sensors 2023"
+    },
+    "water_1550nm": {
+      "n": 1.318,
+      "k": 0.0,
+      "wavelength_nm": 1550,
+      "temperature_C": 25,
+      "source": "Bryan et al., ACS Sensors 2023 (upper cladding in ring model)"
+    },
+    "water_589nm": {
+      "n": 1.3330,
+      "k": 0.0,
+      "wavelength_nm": 589.3,
+      "temperature_C": 20,
+      "source": "Hale & Querry 1973 via refractiveindex.info; ICUMSA sucrose tables"
+    },
+    "DMEM_bulk": {
+      "n": 1.335,
+      "k": 0.0,
+      "wavelength_nm": 589,
+      "temperature_C": 37,
+      "notes": "Approximate for serum-supplemented culture medium; ionic strength dependent",
+      "source": "Barer & Joseph 1954 framework; typical cell culture RI reviews"
+    },
+    "PDMS_Sylgard184": {
+      "n": 1.41,
+      "k": 0.0,
+      "wavelength_nm": 589,
+      "source": "Dow Corning Sylgard 184 datasheet (~1.41 at visible)"
+    }
+  },
+  "protein_ri_increment": {
+    "alpha_mL_per_g": 0.185,
+    "alpha_per_percent_w_w": 0.00185,
+    "source": "Barer & Joseph, J. Cell Sci. 1954; Barer thesis values 1.85e-3 per 1% protein"
+  }
+}

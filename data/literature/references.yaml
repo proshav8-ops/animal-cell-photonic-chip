@@ -1,0 +1,48 @@
+# Primary references for platform parameters and validation targets
+
+photonic_sensors:
+  - id: cognetti2023
+    doi: 10.1039/D2LC00864E
+    title: Photonic biosensor-integrated tissue chip (16HBE + SiN rings)
+    use: device architecture, cytokine LOD, dual-channel microfluidics
+
+  - id: bryan2023
+    doi: 10.1021/acssensors.2c02276
+    title: SiN microring + on-chip spectrometer bulk calibration
+    use: 179.7 nm/RIU sensitivity, sucrose calibration protocol
+
+  - id: butko2024
+    doi: 10.3390/app14146082
+    title: SiN ring resonator experimental RI sensing
+    use: 112.5 nm/RIU measured, Q=1.71e4, LOD=7.99e-4 RIU
+
+  - id: castello2022
+    doi: 10.3390/photonics9010027
+    title: Asymmetric concentric microring biosensors
+    use: Si3N4 n=1.9963, SiO2 n=1.4440 at 1550 nm
+
+cell_refractometry:
+  - id: barer1954
+    doi: 10.1242/jcs.s3-95.32.399
+    title: Refractometry of living cells Part I
+    use: protein RI increment alpha = 0.185 mL/g
+
+  - id: ri_distribution2017
+    doi: 10.1038/s41598-017-02797-8
+    title: Quantitative RI distribution of single cell (PSI/AFM)
+    use: HeLa compartment RI ranges, measurement RMSE ~0.0025 RIU
+
+materials:
+  - id: hale_querry1973
+    title: Optical constants of water
+    use: refractiveindex.info H2O dataset
+
+  - id: icumsa_brix
+    title: ICUMSA sucrose refractive index tables
+    use: bulk calibration standard for ring resonators
+
+reviews:
+  - id: on_chip_sensors_2025
+    doi: 10.1038/s41378-025-01142-8
+    title: Emerging trends of on-chip sensors in organ-on-a-chip
+    use: landscape, integration levels, optical vs electrical sensing

@@ -1,0 +1,31 @@
+{
+  "model": {
+    "equation": "n = n0 + alpha * C_protein_g_per_dL",
+    "n0": 1.333,
+    "alpha_mL_per_g": 0.185,
+    "alpha_per_percent": 0.00185,
+    "source": "Barer & Joseph, J. Cell Sci. 1954; thesis Barer model"
+  },
+  "HeLa": {
+    "source": "Literature compilation in Barer thesis / phase imaging studies",
+    "compartments_RIU": {
+      "nucleus": {"min": 1.355, "max": 1.365},
+      "cytoplasm": {"min": 1.360, "max": 1.390},
+      "nucleoli": {"min": 1.375, "max": 1.385}
+    }
+  },
+  "16HBE": {
+    "description": "Human bronchial epithelial barrier model",
+    "monolayer_formation": {
+      "notes": "Confluence increases local RI as cells replace aqueous cladding above waveguide",
+      "delta_n_confluent_estimate": 0.002,
+      "source": "Estimated from cytoplasm RI minus water; validate experimentally"
+    }
+  },
+  "specific_refraction_increments": {
+    "protein_average": 0.00185,
+    "lipid": 0.00175,
+    "carbohydrate": 0.00145,
+    "source": "Barer & Joseph Table; intracellular constituent survey"
+  }
+}
