@@ -1,0 +1,62 @@
+{
+  "_meta": {
+    "title": "SiN microring biosensor — foundry design specification",
+    "target_platform": "Cognetti 2023 tissue chip + Bryan 2023 ACS Sensors geometry",
+    "wavelength_nm": 1550,
+    "polarization": "TE",
+    "foundry_notes": "Submit as MPW or custom run; verify DRC with chosen PDK (LIGENTEC, AIM, AMF)"
+  },
+  "layer_stack": {
+    "substrate": {"material": "Si", "thickness_um": 725, "n_at_1550nm": 3.48},
+    "BOX": {"material": "SiO2", "thickness_um": 2.0, "n_at_1550nm": 1.444},
+    "waveguide_core": {"material": "Si3N4", "thickness_nm": 220, "width_um": 1.5, "n_at_1550nm": 1.98},
+    "top_cladding": {"material": "SiO2", "thickness_um": 2.5, "notes": "Partially etched for fluidic window above rings"},
+    "fluidic_cladding": {"material": "H2O_buffer", "n_at_1550nm": 1.318}
+  },
+  "microring": {
+    "radius_um": 60.0,
+    "waveguide_width_um": 1.5,
+    "waveguide_height_nm": 220,
+    "coupling_gap_nm": 250,
+    "bus_waveguide_length_um": 500,
+    "expected_Q": 17000,
+    "expected_fsr_nm": 3.45,
+    "target_bulk_sensitivity_nm_per_RIU": 112.5,
+    "reference": "Butko 2024 Appl. Sci. 14, 6082; Bryan 2023 ACS Sensors"
+  },
+  "multiplex": {
+    "channel_count": 28,
+    "channel_pitch_um": 50,
+    "wavelength_span_nm": 40,
+    "architecture": "wavelength-multiplexed bus + drop rings",
+    "reference": "Cognetti Lab Chip 2023"
+  },
+  "grating_couplers": {
+    "type": "1D_TE",
+    "period_nm": 1050,
+    "etch_depth_nm": 70,
+    "coupling_loss_dB": 3.5,
+    "fiber_angle_deg": 8
+  },
+  "functionalization_window": {
+    "description": "Open trench above each ring for antibody spotting",
+    "trench_width_um": 8,
+    "trench_depth_um": 2.5,
+    "spot_volume_nL": 3,
+    "reference": "Cognetti supplementary methods"
+  },
+  "comsol_study": {
+    "physics": "Electromagnetic Waves, Frequency Domain (ewfd)",
+    "mode": "Fundamental TE at 1550 nm",
+    "mesh": "Fine in Si3N4 core and aqueous cladding; boundary layer in evanescent region",
+    "parametric_sweep": {
+      "n_clad": [1.318, 1.320, 1.322, 1.324, 1.326],
+      "output": "resonance_wavelength_vs_n_clad"
+    },
+    "exports": ["n_eff", "n_group", "Gamma_fluid", "Q_factor", "S_bulk_nm_per_RIU"]
+  },
+  "die_size_mm": {
+    "width": 5.0,
+    "height": 5.0
+  }
+}

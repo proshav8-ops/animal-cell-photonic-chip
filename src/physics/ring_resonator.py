@@ -64,7 +64,8 @@ class RingResonator:
         p = self.params
         circumference_um = 2.0 * np.pi * p.ring_radius_um
         m = round(p.n_eff * circumference_um * 1e3 / p.wavelength_nm)
-        return m * p.wavelength_nm / (p.n_eff * circumference_um * 1e3)
+        path_nm = circumference_um * 1e3
+        return p.n_eff * path_nm / m
 
     @property
     def fsr_nm(self) -> float:

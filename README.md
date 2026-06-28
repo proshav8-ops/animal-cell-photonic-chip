@@ -37,6 +37,15 @@ python scripts/simulate_barrier_formation.py --plot
 # LPS → IL-6 photonic response (Cognetti 2023 LOD: 7.6 ng/mL)
 python scripts/simulate_lps_response.py --cytokine IL-6 --plot
 
+# 2D diffusion FEM (dual-channel)
+python scripts/run_diffusion_fem.py --hours 2 --plot
+
+# Export COMSOL / foundry spec
+python scripts/export_foundry_spec.py
+
+# Streamlit dashboard
+streamlit run app.py
+
 # Tests
 pytest tests/ -v
 ```
@@ -80,12 +89,13 @@ docs/           # Platform design notes
 
 ## Roadmap
 
-1. **M1 (now):** Simulation stack + literature data — *you are here*
-2. **M2:** COMSOL/Lumerical mode export → replace heuristic *n_eff*
-3. **M3:** PDMS microfluidic design (dual-channel, SiMPore NPN membrane)
-4. **M4:** Surface chemistry protocol (PEG-silane, streptavidin, capture antibodies)
-5. **M5:** Foundry chip + sucrose calibration in your lab
-6. **M6:** 16HBE culture + LPS time-series on live hardware
+1. **M1:** Simulation stack + literature data — done
+2. **M2:** COMSOL design spec + foundry geometry export — done (`docs/COMSOL_DESIGN_SPEC.md`)
+3. **M3:** Dual-channel microfluidic + diffusion FEM — done (`src/microfluidics/`)
+4. **M3b:** Streamlit dashboard — done (`streamlit run app.py`)
+5. **M4:** Surface chemistry protocol (PEG-silane, streptavidin, capture antibodies)
+6. **M5:** Foundry chip + sucrose calibration in your lab
+7. **M6:** 16HBE culture + LPS time-series on live hardware
 
 ## Related work
 

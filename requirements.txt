@@ -4,3 +4,5 @@ pandas>=2.0
 matplotlib>=3.7
 pytest>=7.4
 pyyaml>=6.0
+streamlit>=1.28
+plotly>=5.18
