@@ -1,0 +1,18 @@
+{
+  "S_bulk_EIM_nm_per_RIU": 165.99,
+  "S_bulk_old_placeholder_buggy_nm_per_RIU": -55.32,
+  "S_bulk_old_placeholder_mode_order_fixed_nm_per_RIU": 315.66,
+  "literature_anchors_nm_per_RIU": {
+    "bryan2023_ACS_Sensors": 179.7,
+    "butko2024_Appl_Sci": 112.5,
+    "cognetti2023_LabChip": 105.0
+  },
+  "percent_error_EIM_vs_literature": {
+    "bryan2023_ACS_Sensors": 7.6,
+    "butko2024_Appl_Sci": 47.5,
+    "cognetti2023_LabChip": 58.1
+  },
+  "vertical_single_mode_confirmed": true,
+  "bug_found": "The original export_comsol_sweep_template() pattern re-rounds the ring mode integer m at every sweep point. Because N_eff changes by only ~1e-4 across a realistic bulk-RI sweep, that rounding flips m between adjacent points and injects a spurious ~1 FSR jump -- large enough to flip the sign of the fitted S_bulk (compare S_bulk_old_placeholder_buggy against ...mode_order_fixed above). Fixed in mode_solver.py by resolving m once and holding it fixed across the sweep (ring_mode_order parameter).",
+  "note": "EIM = closed-form Effective Index Method solve of the SiN strip waveguide (this repo). Old placeholder = previous linear guess n_eff = 1.72 + 0.35*dn. Both should be cross-checked against the full-vectorial FEM result from comsol/build_and_sweep_model.py before trusting either for a fabrication decision."
+}

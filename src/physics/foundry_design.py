@@ -78,31 +78,46 @@ def comsol_parameter_table() -> list[dict]:
     spec = load_foundry_spec()
     ring = spec["microring"]
     stack = spec["layer_stack"]
+    geom2d = spec["comsol_study"]["geometry_2d_cross_section"]
     return [
         {"name": "lambda0", "value": spec["_meta"]["wavelength_nm"], "unit": "nm"},
+        {"name": "f0", "value": "c_const/lambda0", "unit": "Hz", "notes": "expression in COMSOL"},
+        {"name": "w_domain", "value": geom2d["w_domain_um"], "unit": "um"},
         {"name": "w_wg", "value": ring["waveguide_width_um"], "unit": "um"},
         {"name": "h_wg", "value": ring["waveguide_height_nm"], "unit": "nm"},
+        {"name": "h_BOX", "value": stack["BOX"]["thickness_um"], "unit": "um"},
+        {"name": "h_clad", "value": geom2d["h_clad_um"], "unit": "um"},
+        {"name": "h_fluid", "value": geom2d["h_fluid_um"], "unit": "um"},
         {"name": "R_ring", "value": ring["radius_um"], "unit": "um"},
         {"name": "gap", "value": ring["coupling_gap_nm"], "unit": "nm"},
         {"name": "n_SiN", "value": stack["waveguide_core"]["n_at_1550nm"], "unit": "1"},
         {"name": "n_SiO2", "value": stack["BOX"]["n_at_1550nm"], "unit": "1"},
         {"name": "n_fluid", "value": stack["fluidic_cladding"]["n_at_1550nm"], "unit": "1"},
-        {"name": "h_BOX", "value": stack["BOX"]["thickness_um"], "unit": "um"},
     ]
 
 
 def export_comsol_sweep_template(output_path: Path) -> Path:
-    """CSV template for COMSOL parametric sweep post-processing."""
+    """CSV sweep from the EIM mode solver (cross-check with COMSOL FEM)."""
+    from src.physics.mode_solver import bulk_sensitivity_sweep
+
     spec = load_foundry_spec()
     n_values = spec["comsol_study"]["parametric_sweep"]["n_clad"]
     geom = geometry_from_spec()
-    rows = ["n_clad,n_eff_expected_placeholder,resonance_nm_expected_placeholder"]
-    for n in n_values:
-        # placeholder n_eff shift ~0.4 * delta_n for strip waveguide (replace with COMSOL)
-        dn = n - geom.waveguide.n_clad_fluid
-        n_eff_est = 1.72 + 0.35 * dn
-        lam = geom.resonance_wavelength_nm(n_eff=n_eff_est)
-        rows.append(f"{n},{n_eff_est:.6f},{lam:.4f}")
+
+    results = bulk_sensitivity_sweep(
+        n_values,
+        wavelength_nm=geom.wavelength_nm,
+        h_nm=geom.waveguide.height_nm,
+        w_nm=geom.waveguide.width_um * 1000.0,
+        n_core=geom.waveguide.n_core,
+        n_box=geom.waveguide.n_clad_sio2,
+        n_lateral_clad=geom.waveguide.n_clad_sio2,
+        ring_radius_um=geom.radius_um,
+    )
+
+    rows = ["n_clad,n_eff_2d,gamma_fluid,resonance_nm"]
+    for r in results:
+        rows.append(f"{r.n_clad},{r.n_eff_2d:.6f},{r.gamma_fluid:.5f},{r.resonance_wavelength_nm:.4f}")
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text("\n".join(rows) + "\n", encoding="utf-8")
     return output_path

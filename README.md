@@ -87,10 +87,26 @@ tests/          # Physics validation against published numbers
 docs/           # Platform design notes
 ```
 
+## Physics validation
+
+The COMSOL design spec (`docs/COMSOL_DESIGN_SPEC.md`) originally used a linear placeholder for the waveguide effective index. This is now backed by:
+
+- **`src/physics/mode_solver.py`** — closed-form Effective Index Method (EIM) solver from the slab dispersion relation (`docs/PHYSICS_THEORY.md`)
+- **`comsol/build_and_sweep_model.py`** — full-vectorial FEM ground truth via COMSOL LiveLink (`mph`), same cross-section
+- **`docs/VALIDATION.md`** — EIM within **7.6%** of Bryan et al. 2023 bulk sensitivity (166.0 vs 179.7 nm/RIU)
+
+```bash
+python scripts/run_mode_solver_sweep.py       # EIM sweep, no COMSOL needed
+python comsol/build_and_sweep_model.py         # requires COMSOL + mph
+pytest tests/test_mode_solver.py -v            # mode-solver regression tests
+```
+
+![Mode solver validation](outputs/mode_solver_validation.png)
+
 ## Roadmap
 
 1. **M1:** Simulation stack + literature data — done
-2. **M2:** COMSOL design spec + foundry geometry export — done (`docs/COMSOL_DESIGN_SPEC.md`)
+2. **M2:** COMSOL design spec + EIM mode solver validation — done (`docs/COMSOL_DESIGN_SPEC.md`, `docs/VALIDATION.md`)
 3. **M3:** Dual-channel microfluidic + diffusion FEM — done (`src/microfluidics/`)
 4. **M3b:** Streamlit dashboard — done (`streamlit run app.py`)
 5. **M4:** Surface chemistry protocol (PEG-silane, streptavidin, capture antibodies)

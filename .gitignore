@@ -1,4 +1,6 @@
-# Byte-compiled / cache
+# Import scratch
+_import.zip
+_zip_import/
 __pycache__/
 *.py[cod]
 .pytest_cache/
@@ -8,9 +10,11 @@ __pycache__/
 .venv/
 venv/
 
-# Outputs
-outputs/
-*.png
+# Outputs (keep mode-solver validation artifacts)
+outputs/*
+!outputs/mode_solver_validation.json
+!outputs/mode_solver_sweep.csv
+!outputs/mode_solver_validation.png
 *.pdf
 
 # IDE

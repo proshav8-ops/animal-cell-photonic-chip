@@ -74,18 +74,25 @@ For ring: use **Curved Waveguide** or parametric annulus with outer radius 60 µ
 
 ### 3.4 Global parameters
 
-Import from `export_comsol_parameter_table()` or:
+Import from `python scripts/export_foundry_spec.py` or enter in **Global Definitions → Parameters**:
 
-| Name | Value | Unit |
-|------|-------|------|
-| lambda0 | 1550 | nm |
-| w_wg | 1.5 | µm |
-| h_wg | 220 | nm |
-| R_ring | 60 | µm |
-| gap | 250 | nm |
-| n_SiN | 1.98 | 1 |
-| n_SiO2 | 1.444 | 1 |
-| n_fluid | 1.318 | 1 |
+| Name | Expression / value | Unit | Used for |
+|------|-------------------|------|----------|
+| `lambda0` | `1550` | nm | Wavelength |
+| `f0` | `c_const/lambda0` | Hz | Frequency (expression) |
+| `w_domain` | `12` | µm | Total 2D simulation width |
+| `w_wg` | `1.5` | µm | SiN strip width |
+| `h_wg` | `220` | nm | SiN strip height |
+| `h_BOX` | `2` | µm | Buried oxide thickness |
+| `h_clad` | `2.5` | µm | Top SiO₂ cladding |
+| `h_fluid` | `3` | µm | Fluid / analyte cladding |
+| `R_ring` | `60` | µm | Ring radius (ring model) |
+| `gap` | `250` | nm | Bus–ring coupling gap |
+| `n_SiN` | `1.98` | 1 | Core refractive index |
+| `n_SiO2` | `1.444` | 1 | Oxide refractive index |
+| `n_fluid` | `1.318` | 1 | **Sweep for bulk sensitivity** |
+
+In COMSOL, prefer expressions with units, e.g. `w_domain = 12[um]`, `h_wg = 220[nm]`.
 
 ### 3.5 Parametric sweep (bulk sensitivity)
 
